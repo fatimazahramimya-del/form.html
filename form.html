@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Consultation DermaConsult</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: linear-gradient(135deg, #F9EFEA, #ffffff);
+}
+
+/* Container */
+.form-container {
+  width: 460px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Title */
+h2 {
+  text-align: center;
+  color: #2c7a7b;
+  margin-bottom: 5px;
+}
+
+p {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Inputs */
+input, textarea, select {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+  height: 85px;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2c7a7b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #1f5c5d;
+}
+
+/* Treatment box */
+#detailsTraitement {
+  display: none;
+}
+
+/* Labels */
+label {
+  font-size: 13px;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h2>Consultation DermaConsult</h2>
+<p>Veuillez remplir vos informations</p>
+
+<form>
+
+  <input type="text" placeholder="Nom" required>
+  <input type="text" placeholder="Prénom" required>
+
+  <input type="number" placeholder="Age" required>
+
+  <input type="tel" placeholder="Téléphone" required>
+
+  <label>Traitement en cours ?</label>
+  <select onchange="toggle()">
+    <option value="non">Non</option>
+    <option value="oui">Oui</option>
+  </select>
+
+  <div id="detailsTraitement">
+    <textarea placeholder="Description du traitement"></textarea>
+  </div>
+
+  <label>Description du problème</label>
+  <textarea placeholder="Décrivez votre problème ici..."></textarea>
+
+  <label>Images</label>
+  <input type="file" multiple>
+
+  <button type="submit">Envoyer </button>
+
+</form>
+
+</div>
+
+<script>
+function toggle() {
+  let d = document.getElementById("detailsTraitement");
+  d.style.display = (d.style.display === "block") ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
